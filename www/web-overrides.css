@@ -1,0 +1,25 @@
+/* Applied after the original renderer HTML; keep selectors defensive. */
+
+/* The browser provides its own window chrome. */
+.l-window-controls {
+    display: none !important;
+}
+
+/* Auxiliary windows are normal browser popups now. A transparent page would
+   show the browser's default white surface, so use a neutral dark backdrop
+   that works with both builtin themes. */
+body[data-window='lyric'] {
+    background: rgba(18, 18, 20, 0.92) !important;
+    overflow: hidden;
+}
+
+body[data-window='minimode'] {
+    background: var(--color-bg-base, #111214) !important;
+    overflow: hidden;
+}
+
+/* Make the mini/lyric views fill the popup content box cleanly. */
+body[data-window='lyric'] > *,
+body[data-window='minimode'] > * {
+    max-width: 100vw;
+}
